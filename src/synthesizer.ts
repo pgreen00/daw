@@ -6,7 +6,7 @@ export class WaveformSynthesizer {
   private gainNode: GainNode | null = null;
   private analyser: AnalyserNode | null = null;
   private isPlaying = false;
-  
+
   // Analysis data
   private frequencyData: Uint8Array = new Uint8Array(0);
   private timeData: Uint8Array = new Uint8Array(0);
@@ -26,11 +26,11 @@ export class WaveformSynthesizer {
 
   private setupAnalyser(): void {
     if (!this.audioContext) return;
-    
+
     this.analyser = this.audioContext.createAnalyser();
     this.analyser.fftSize = 2048;
     this.analyser.smoothingTimeConstant = 0.8;
-    
+
     this.frequencyData = new Uint8Array(this.analyser.frequencyBinCount);
     this.timeData = new Uint8Array(this.analyser.frequencyBinCount);
   }
@@ -108,7 +108,7 @@ export class WaveformSynthesizer {
       this.analyser.getByteFrequencyData(this.frequencyData as any);
       this.analyser.getByteTimeDomainData(this.timeData as any);
     }
-    
+
     return {
       frequencyData: this.frequencyData,
       timeData: this.timeData

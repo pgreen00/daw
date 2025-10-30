@@ -31,7 +31,7 @@ body {
   margin: 20px auto;
   background: var(--bg-medium);
   border-radius: 16px;
-  box-shadow: 
+  box-shadow:
     0 0 50px rgba(0, 212, 255, 0.1),
     0 20px 40px rgba(0, 0, 0, 0.3);
   border: 1px solid var(--border-color);
@@ -333,33 +333,33 @@ body {
     margin: 10px;
     border-radius: 12px;
   }
-  
+
   .header {
     padding: 15px 20px;
     flex-direction: column;
     gap: 10px;
     text-align: center;
   }
-  
+
   .header h1 {
     font-size: 1.4rem;
   }
-  
+
   .controls-panel {
     grid-template-columns: 1fr;
     gap: 20px;
     padding: 20px;
   }
-  
+
   .transport-controls {
     flex-direction: column;
   }
-  
+
   .note-grid {
     grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
     gap: 8px;
   }
-  
+
   .display-controls {
     position: relative;
     top: auto;
@@ -367,11 +367,11 @@ body {
     margin: 15px;
     justify-content: center;
   }
-  
+
   #waveform-canvas {
     height: 250px;
   }
-  
+
   .preset-section {
     padding: 0 20px 20px 20px;
   }
@@ -381,13 +381,13 @@ body {
   .control-section {
     padding: 20px 15px;
   }
-  
+
   .transport-btn {
     padding: 10px 15px;
     min-width: 80px;
     font-size: 0.8rem;
   }
-  
+
   .note-btn {
     padding: 12px 8px;
     font-size: 0.9rem;

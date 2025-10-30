@@ -7,7 +7,7 @@ export class WaveformRenderer {
   private animationId: number | null = null;
   private width: number;
   private height: number;
-  
+
   // Uniforms
   private uResolution: WebGLUniformLocation | null = null;
   private uTime: WebGLUniformLocation | null = null;
@@ -31,11 +31,11 @@ export class WaveformRenderer {
       alpha: false,
       premultipliedAlpha: false
     });
-    
+
     if (!gl) {
       throw new Error('WebGL2 not supported');
     }
-    
+
     this.gl = gl;
     this.program = this.createShaderProgram();
     this.vertexBuffer = this.createVertexBuffer();
@@ -169,63 +169,63 @@ export class WaveformRenderer {
 
     const vertexShader = this.compileShader(this.gl.VERTEX_SHADER, vertexShaderSource);
     const fragmentShader = this.compileShader(this.gl.FRAGMENT_SHADER, fragmentShaderSource);
-    
+
     const program = this.gl.createProgram();
     if (!program) throw new Error('Failed to create shader program');
-    
+
     this.gl.attachShader(program, vertexShader);
     this.gl.attachShader(program, fragmentShader);
     this.gl.linkProgram(program);
-    
+
     if (!this.gl.getProgramParameter(program, this.gl.LINK_STATUS)) {
       throw new Error('Failed to link shader program: ' + this.gl.getProgramInfoLog(program));
     }
-    
+
     return program;
   }
 
   private compileShader(type: number, source: string): WebGLShader {
     const shader = this.gl.createShader(type);
     if (!shader) throw new Error('Failed to create shader');
-    
+
     this.gl.shaderSource(shader, source);
     this.gl.compileShader(shader);
-    
+
     if (!this.gl.getShaderParameter(shader, this.gl.COMPILE_STATUS)) {
       const error = this.gl.getShaderInfoLog(shader);
       this.gl.deleteShader(shader);
       throw new Error('Shader compilation error: ' + error);
     }
-    
+
     return shader;
   }
 
   private createVertexBuffer(): WebGLBuffer {
     const vertices = new Float32Array([
       -1, -1,  // bottom left
-       1, -1,  // bottom right
-       1,  1,  // top right
-      -1,  1   // top left
+      1, -1,  // bottom right
+      1, 1,  // top right
+      -1, 1   // top left
     ]);
-    
+
     const buffer = this.gl.createBuffer();
     if (!buffer) throw new Error('Failed to create vertex buffer');
-    
+
     this.gl.bindBuffer(this.gl.ARRAY_BUFFER, buffer);
     this.gl.bufferData(this.gl.ARRAY_BUFFER, vertices, this.gl.STATIC_DRAW);
-    
+
     return buffer;
   }
 
   private createIndexBuffer(): WebGLBuffer {
     const indices = new Uint16Array([0, 1, 2, 0, 2, 3]);
-    
+
     const buffer = this.gl.createBuffer();
     if (!buffer) throw new Error('Failed to create index buffer');
-    
+
     this.gl.bindBuffer(this.gl.ELEMENT_ARRAY_BUFFER, buffer);
     this.gl.bufferData(this.gl.ELEMENT_ARRAY_BUFFER, indices, this.gl.STATIC_DRAW);
-    
+
     return buffer;
   }
 
@@ -241,7 +241,7 @@ export class WaveformRenderer {
   private setupGL(): void {
     this.gl.viewport(0, 0, this.width, this.height);
     this.gl.useProgram(this.program);
-    
+
     // Setup vertex attributes
     const positionLocation = this.gl.getAttribLocation(this.program, 'a_position');
     this.gl.enableVertexAttribArray(positionLocation);
@@ -253,22 +253,22 @@ export class WaveformRenderer {
   updateParameters(frequency: number, amplitude: number, waveformType: string): void {
     this.currentFrequency = frequency;
     this.currentAmplitude = amplitude;
-    
+
     const waveformMap: { [key: string]: number } = {
       'sine': 0,
       'square': 1,
       'sawtooth': 2,
       'triangle': 3
     };
-    
+
     this.currentWaveform = waveformMap[waveformType] || 0;
   }
 
   render(): void {
     const currentTime = Date.now() - this.startTime;
-    
+
     this.gl.clear(this.gl.COLOR_BUFFER_BIT);
-    
+
     // Update uniforms
     if (this.uResolution) this.gl.uniform2f(this.uResolution, this.width, this.height);
     if (this.uTime) this.gl.uniform1f(this.uTime, currentTime);
@@ -276,19 +276,19 @@ export class WaveformRenderer {
     if (this.uFrequency) this.gl.uniform1f(this.uFrequency, this.currentFrequency);
     if (this.uWaveform) this.gl.uniform1i(this.uWaveform, this.currentWaveform);
     if (this.uGridOpacity) this.gl.uniform1f(this.uGridOpacity, 0.3);
-    
+
     // Draw
     this.gl.drawElements(this.gl.TRIANGLES, 6, this.gl.UNSIGNED_SHORT, 0);
   }
 
   startAnimation(): void {
     if (this.animationId) return;
-    
+
     const animate = () => {
       this.render();
       this.animationId = requestAnimationFrame(animate);
     };
-    
+
     animate();
   }
 

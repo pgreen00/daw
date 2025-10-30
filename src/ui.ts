@@ -144,7 +144,7 @@ export class SynthesizerUI {
         const frequency = parseFloat(frequencySlider.value);
         const waveform = waveformSelect.value as WaveformType;
         const volume = parseFloat(volumeSlider.value) / 100;
-        
+
         await this.synthesizer.start(frequency, waveform, volume);
         playButton.disabled = true;
         stopButton.disabled = false;
@@ -210,7 +210,7 @@ export class SynthesizerUI {
       const frequency = parseFloat((this.container.querySelector('#frequency') as HTMLInputElement).value);
       const volume = parseFloat((this.container.querySelector('#volume') as HTMLInputElement).value) / 100;
       const waveform = (this.container.querySelector('#waveform') as HTMLSelectElement).value;
-      
+
       this.renderer.updateParameters(frequency, volume, waveform);
     }
   }
